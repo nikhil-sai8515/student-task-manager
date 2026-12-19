@@ -10,65 +10,91 @@
 <body>
 
     <header>
-        <h1>Student Task Manager</h1>
-        <p>Organize your studies. Stay productive.</p>
+        <div class="header-content">
+            <h1>Student Task Manager</h1>
+            <p>Organize your studies. Stay productive.</p>
+        </div>
     </header>
 
     <main>
         <section class="task-box">
-            <h2>My Tasks</h2>
-            
-<div class="task-stats">
-    <div class="stat-card">
-        <h3 id="totalTasks">0</h3>
-        <p>Total Tasks</p>
-    </div>
-    
-<div class="progress-section">
-    <div class="progress-info">
-        <span>Task Progress</span>
-        <span id="progressText">0%</span>
-    </div>
 
-    <div class="progress-track">
-        <div id="progressBar"></div>
-    </div>
-</div>
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Manage your daily activities</p>
+                </div>
+                <span class="task-icon">✓</span>
+            </div>
 
+            <div class="task-stats">
+                <div class="stat-card">
+                    <h3 id="totalTasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
 
-    <div class="stat-card">
-        <h3 id="completedTasks">0</h3>
-        <p>Completed</p>
-    </div>
+                <div class="stat-card">
+                    <h3 id="completedTasks">0</h3>
+                    <p>Completed</p>
+                </div>
 
-    <div class="stat-card">
-        <h3 id="pendingTasks">0</h3>
-        <p>Pending</p>
-    </div>
-</div>
+                <div class="stat-card">
+                    <h3 id="pendingTasks">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
 
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span>Task Progress</span>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
 
             <div class="task-input">
-                <input type="text" id="taskInput" placeholder="Enter your task...">
-                <button onclick="addTask()">Add Task</button>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                    maxlength="120"
+                >
+                <button id="addTaskBtn" type="button">+ Add Task</button>
+            </div>
+
+            <div class="filter-heading">
+                <h3>Your Tasks</h3>
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
             </div>
 
             <ul id="taskList"></ul>
-            
-<div class="task-filters">
-    <button onclick="filterTasks('all')" class="filter-btn active">All</button>
-    <button onclick="filterTasks('pending')" class="filter-btn">Pending</button>
-    <button onclick="filterTasks('completed')" class="filter-btn">Completed</button>
-</div>
 
-            
-<button id="clearAllBtn" class="clear-btn" onclick="clearAllTasks()">
-    Clear All Tasks
-</button>
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>No tasks yet!</h3>
+                <p>Add your first task and get productive.</p>
+            </div>
+
+            <button id="clearAllBtn" class="clear-btn" type="button">
+                Clear All Tasks
+            </button>
 
         </section>
     </main>
 
+    <footer>
+        <p>Built with ❤️ using HTML, CSS and JavaScript</p>
+        <p>Student Task Manager | 2026</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
+
