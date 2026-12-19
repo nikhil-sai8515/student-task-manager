@@ -27,7 +27,7 @@ A simple and responsive Student Task Manager built using HTML, CSS, and JavaScri
 - JavaScript
 - Browser Local Storage
 
-## 📸 Screenshot
+
 
 ## 📸 Screenshot
 
