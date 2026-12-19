@@ -9,75 +9,61 @@
 body {
     background: #f2f5fa;
     color: #222;
+    min-height: 100vh;
 }
 
 header {
-    background: #2563eb;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
     color: white;
     text-align: center;
-    padding: 35px 15px;
+    padding: 40px 15px;
 }
 
-header h1 {
+.header-content h1 {
+    font-size: 30px;
     margin-bottom: 10px;
+}
+
+.header-content p {
+    color: #dbeafe;
 }
 
 .task-box {
     background: white;
-    max-width: 600px;
-    margin: 50px auto;
+    max-width: 680px;
+    width: calc(100% - 30px);
+    margin: 40px auto;
     padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
 }
 
-.task-box h2 {
-    margin-bottom: 20px;
-}
-
-.task-input {
-    display: flex;
-    gap: 10px;
-}
-
-input {
-    flex: 1;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-}
-
-button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #1d4ed8;
-}
-
-li {
-    list-style: none;
-    background: #f2f5fa;
-    margin-top: 12px;
-    padding: 12px;
-    border-radius: 6px;
+.section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 25px;
 }
 
-li.completed span {
-    text-decoration: line-through;
-    color: gray;
+.section-heading h2 {
+    margin-bottom: 7px;
 }
 
-.delete-btn {
-    background: #dc2626;
+.section-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.task-icon {
+    background: #dbeafe;
+    color: #2563eb;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
 }
 
 .task-stats {
@@ -89,35 +75,21 @@ li.completed span {
 
 .stat-card {
     background: #eff6ff;
-    padding: 18px 8px;
+    padding: 20px 8px;
     text-align: center;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid #dbeafe;
 }
 
 .stat-card h3 {
     color: #2563eb;
-    font-size: 26px;
-    margin-bottom: 6px;
+    font-size: 27px;
+    margin-bottom: 7px;
 }
 
 .stat-card p {
     font-size: 13px;
     color: #555;
-}
-
-@media (max-width: 480px) {
-    .task-stats {
-        gap: 6px;
-    }
-
-    .stat-card {
-        padding: 14px 4px;
-    }
-
-    .stat-card p {
-        font-size: 11px;
-    }
 }
 
 .progress-section {
@@ -132,6 +104,10 @@ li.completed span {
     font-weight: bold;
 }
 
+#progressText {
+    color: #2563eb;
+}
+
 .progress-track {
     width: 100%;
     height: 12px;
@@ -143,44 +119,203 @@ li.completed span {
 #progressBar {
     width: 0%;
     height: 100%;
-    background: #2563eb;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
     border-radius: 20px;
     transition: width 0.3s ease;
 }
 
-.clear-btn {
-    background: #dc2626;
-    color: white;
-    margin-top: 20px;
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    font-weight: bold;
+.task-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
 }
 
-.clear-btn:hover {
-    background: #b91c1c;
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.94);
+}
+
+.filter-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.filter-heading h3 {
+    font-size: 17px;
 }
 
 .task-filters {
     display: flex;
-    gap: 10px;
-    margin: 20px 0;
+    gap: 6px;
     flex-wrap: wrap;
 }
 
 .filter-btn {
     background: #e5edff;
     color: #2563eb;
-    padding: 9px 18px;
+    padding: 8px 13px;
     border-radius: 20px;
+    font-size: 12px;
 }
 
-.filter-btn:hover,
 .filter-btn.active {
     background: #2563eb;
     color: white;
 }
 
+#taskList {
+    list-style: none;
+}
 
+#taskList li {
+    list-style: none;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.25s ease;
+}
+
+#taskList li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+#taskList li.completed span {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.delete-btn {
+    background: #dc2626;
+    padding: 9px 13px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.clear-btn {
+    background: #dc2626;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.clear-btn:hover,
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px 10px;
+    color: #777;
+}
+
+.empty-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.empty-state h3 {
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .task-box {
+        padding: 20px 15px;
+        margin: 25px auto;
+    }
+
+    .header-content h1 {
+        font-size: 24px;
+    }
+
+    .task-stats {
+        gap: 7px;
+    }
+
+    .stat-card {
+        padding: 15px 4px;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    .task-input {
+        flex-direction: column;
+    }
+
+    .task-input button {
+        width: 100%;
+    }
+
+    .filter-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
 
