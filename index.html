@@ -55,6 +55,13 @@
 
             <ul id="taskList"></ul>
             
+<div class="task-filters">
+    <button onclick="filterTasks('all')" class="filter-btn active">All</button>
+    <button onclick="filterTasks('pending')" class="filter-btn">Pending</button>
+    <button onclick="filterTasks('completed')" class="filter-btn">Completed</button>
+</div>
+
+            
 <button id="clearAllBtn" class="clear-btn" onclick="clearAllTasks()">
     Clear All Tasks
 </button>
