@@ -105,3 +105,36 @@ function clearAllTasks() {
     }
 }
 
+let currentFilter = "all";
+
+function filterTasks(filter) {
+    currentFilter = filter;
+
+    const tasks = document.querySelectorAll("#taskList li");
+
+    tasks.forEach(task => {
+        const isCompleted = task.classList.contains("completed");
+
+        if (filter === "all") {
+            task.style.display = "flex";
+        } 
+        else if (filter === "completed") {
+            task.style.display = isCompleted ? "flex" : "none";
+        } 
+        else if (filter === "pending") {
+            task.style.display = isCompleted ? "none" : "flex";
+        }
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+        if (button.textContent.trim().toLowerCase() === filter) {
+            button.classList.add("active");
+        }
+    });
+}
+
+
