@@ -29,7 +29,9 @@ A simple and responsive Student Task Manager built using HTML, CSS, and JavaScri
 
 ## 📸 Screenshot
 
-![Student Task Manager](./screenshot.png)
+## 📸 Screenshot
+
+![Student Task Manager](student%20task%20manager.png)
 
 ## 💻 Run Locally
 
