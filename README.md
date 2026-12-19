@@ -27,13 +27,9 @@ A simple and responsive Student Task Manager built using HTML, CSS, and JavaScri
 - JavaScript
 - Browser Local Storage
 
-## 📸 Screenshots
+## 📸 Screenshot
 
-Add your project screenshot here after uploading it to this repository.
-
-Example:
-
-`![Student Task Manager](screenshot.png)`
+![Student Task Manager](screenshot.png)
 
 ## 💻 Run Locally
 
