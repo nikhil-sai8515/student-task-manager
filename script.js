@@ -92,3 +92,16 @@ function loadTasks() {
 }
 
 loadTasks();
+
+function clearAllTasks() {
+    const confirmDelete = confirm("Are you sure you want to delete all tasks?");
+
+    if (confirmDelete) {
+        document.getElementById("taskList").innerHTML = "";
+
+        localStorage.removeItem("tasks");
+
+        updateStats();
+    }
+}
+
