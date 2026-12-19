@@ -1,4 +1,13 @@
 
+function updateStats() {
+    const tasks = document.querySelectorAll("#taskList li");
+    const completed = document.querySelectorAll("#taskList li.completed");
+
+    document.getElementById("totalTasks").textContent = tasks.length;
+    document.getElementById("completedTasks").textContent = completed.length;
+    document.getElementById("pendingTasks").textContent =
+        tasks.length - completed.length;
+}
 
 function saveTasks() {
     const tasks = [];
@@ -26,6 +35,7 @@ function createTask(taskText, completed = false) {
     span.onclick = function () {
         li.classList.toggle("completed");
         saveTasks();
+        updateStats();
     };
 
     const deleteButton = document.createElement("button");
@@ -35,6 +45,7 @@ function createTask(taskText, completed = false) {
     deleteButton.onclick = function () {
         li.remove();
         saveTasks();
+        updateStats();
     };
 
     li.appendChild(span);
@@ -54,6 +65,7 @@ function addTask() {
 
     createTask(taskText);
     saveTasks();
+    updateStats();
     input.value = "";
 }
 
@@ -63,7 +75,8 @@ function loadTasks() {
     savedTasks.forEach(task => {
         createTask(task.text, task.completed);
     });
+
+    updateStats();
 }
 
 loadTasks();
-
