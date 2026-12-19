@@ -148,4 +148,19 @@ li.completed span {
     transition: width 0.3s ease;
 }
 
+.clear-btn {
+    background: #dc2626;
+    color: white;
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.clear-btn:hover {
+    background: #b91c1c;
+}
+
+
 
