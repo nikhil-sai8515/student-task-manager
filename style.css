@@ -79,3 +79,44 @@ li.completed span {
 .delete-btn {
     background: #dc2626;
 }
+
+.task-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #eff6ff;
+    padding: 18px 8px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #dbeafe;
+}
+
+.stat-card h3 {
+    color: #2563eb;
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #555;
+}
+
+@media (max-width: 480px) {
+    .task-stats {
+        gap: 6px;
+    }
+
+    .stat-card {
+        padding: 14px 4px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+}
+
