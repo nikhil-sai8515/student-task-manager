@@ -1,13 +1,25 @@
 
+
 function updateStats() {
     const tasks = document.querySelectorAll("#taskList li");
     const completed = document.querySelectorAll("#taskList li.completed");
 
-    document.getElementById("totalTasks").textContent = tasks.length;
-    document.getElementById("completedTasks").textContent = completed.length;
-    document.getElementById("pendingTasks").textContent =
-        tasks.length - completed.length;
+    const total = tasks.length;
+    const completedCount = completed.length;
+    const pending = total - completedCount;
+
+    document.getElementById("totalTasks").textContent = total;
+    document.getElementById("completedTasks").textContent = completedCount;
+    document.getElementById("pendingTasks").textContent = pending;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completedCount / total) * 100);
+
+    document.getElementById("progressText").textContent = percentage + "%";
+    document.getElementById("progressBar").style.width = percentage + "%";
 }
+
 
 function saveTasks() {
     const tasks = [];
