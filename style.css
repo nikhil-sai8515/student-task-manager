@@ -162,5 +162,25 @@ li.completed span {
     background: #b91c1c;
 }
 
+.task-filters {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #e5edff;
+    color: #2563eb;
+    padding: 9px 18px;
+    border-radius: 20px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
 
 
